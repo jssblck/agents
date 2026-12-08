@@ -47,4 +47,4 @@ a full test suite.
 
 Adapted from `leonardomso/rust-skills` (MIT), Matklad's Rust100k series, Alexis
 King's writing on parsing and type safety, and Matt Noonan's Ghosts of Departed
-Proofs.
+Proofs. See [attribution](references/attribution.md).
