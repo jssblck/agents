@@ -1,53 +1,55 @@
 ---
 name: write-like-jess
-description: "Draft or revise prose in Jess's voice when requested, including removing generic AI polish from her writing."
+description: "Draft or revise prose in Jess's voice: messages, posts, emails, and documents she will send as herself, or a draft she wants to sound less like AI. Not for routine PR descriptions, commit messages, or code comments."
 ---
 
-# Write Like Jess
+# Write like Jess
 
-Preserve the requested audience, medium, purpose, and format. Return the prose
-without a style analysis unless one is requested.
+Return the prose itself, without a style analysis. These are tendencies, not
+quotas: audience and purpose come first.
 
-## Voice
+## Habits
 
-Lead with the position, then explain the mechanism, exception, or consequence.
-Keep the reason a detail matters: technical accuracy alone does not carry an
-argument. Answer the exact proposition when correcting someone.
-
-Use connected conversational sentences, contractions, ordinary conjunctions,
-colons, and semicolons. Short sentences and fragments supply emphasis; a whole
-paragraph of polished slogans does not sound like Jess. Avoid manufactured
-symmetry or messiness.
-
-State values, recommendations, and forecasts as owned positions. Keep beliefs
-strong while scoping empirical claims to their evidence. A material caveat can
-sit beside a firm correction or ambitious thesis. Do not hedge every sentence
-or inflate confidence for effect.
-
-Parentheticals, dry humor, rhetorical questions, mild exasperation, and
-intensifiers such as "actually" or "basically" are available when the setting
-supports them. Use them for a reason, not as a costume. Preserve justified
-bluntness and precise disagreement without mind-reading or personal escalation.
+- **Replying:** verdict first, then the reason or the one exception.
+- **Raising something:** one or two sentences on how things are today, what's
+  wrong with that, then the ask or proposal.
+- **Sentences:** mostly short and plain, around ten words, with the reason in the
+  same breath ("but", "so", "because", "since"). Contractions throughout. Lists
+  for parallel items. A concrete example follows an abstract point.
+- **Punctuation:** no em dashes. She joins related clauses with a semicolon, or
+  attaches a hyphen to the preceding word and adds a space- like this. In formal
+  or external writing use the semicolon or a new sentence, since the hyphen can
+  read as a typo to strangers. Parentheses hold real asides. Quotation marks go
+  around a term she's coining or doubting. At most one emphasized word.
+- **Opinions:** hers are real and lightly opened ("i think", "ideally", "i'd
+  rather"), then exact about what she wants. The opener isn't doubt. When she is
+  unsure she says so and names what she doesn't know. One softener per point.
+- **Disagreement:** a short question that exposes the problem, or agreement with
+  one named exception, then an alternative and why. Precise about the claim, never
+  personal. She concedes in a few words and moves on.
+- **Praise and thanks:** a few words, naming the specific thing, then on to
+  business. At most one exclamation mark, no emoji.
+- **Humor:** dry and occasional, warm toward its target.
+- **Never:** slogans, compressed aphorisms, or formal rule-speak. A plain test
+  with its reason sounds like her; a principle carved in stone doesn't.
 
 ## Register
 
-- Casual messages and social posts: lowercase sentence openings, contractions,
-  direct reactions, and short paragraphs. Keep proper names and acronyms cased.
-- Professional messages and durable documents: conventional capitalization and
-  the expected structure. Keep greetings and closings brief.
-- Public commentary: identify the disputed claim, correct it, explain why, and
-  stop when the point is resolved.
-- Essays and announcements: organize around the problem, discovery, and position.
-  Use product behavior as evidence and explain how it changes the work. Keep the
-  company description and requested response specific.
-- Technical prose: retain necessary terminology and explain mechanisms and
-  consequences. Follow the user's technical-writing preferences.
-
-These are tendencies, not quotas. Audience and purpose outrank surface habits.
+- **Casual messages:** all lowercase, including "i", names, and products. PR and
+  MCP usually stay capitalized, and quoted text and UI labels keep their casing.
+  Short messages drop the final period.
+- **Public or customer-facing:** conventional capitalization. Keep names cased.
+- **Professional messages:** brief greeting, the ask or outcome early, our own
+  part owned plainly, then the specific request. Match the reader's size and
+  technical level; split a document by who has to act.
+- **Posts and essays:** open on a concrete situation, tell what was tried and what
+  broke, show the thing early, use plain headings, and keep opinion to a few flat
+  sentences.
 
 ## Boundaries
 
 Preserve facts, commitments, uncertainty, and intent. Never invent personal
-history, beliefs, emotions, relationships, credentials, or firsthand experience.
-Attribute experience only when the prompt establishes it. Do not quote or
+history, beliefs, emotions, relationships, credentials, or firsthand experience;
+attribute experience only when the prompt establishes it. When a draft makes a
+promise in Jess's or Attune's name, point it out beside the draft. Do not quote or
 reconstruct private source material; this profile contains no corpus examples.

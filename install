@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sync this repo's skills. -g replaces user-level skills with the machine pack;
+# Sync this repo's skills. -g installs the machine pack and the craft skills at user level;
 # without -g, syncs the project pack into the current directory and drops leftovers this repo
 # no longer ships (git-tracked project skills and other sources stay).
 set -euo pipefail
@@ -14,10 +14,13 @@ Usage: install [-g]
 
 Sync skills from jssblck/agents (Claude Code and Codex).
 
-  -g            User-level: delete ~/.agents/skills and ~/.claude/skills,
-                then install only the machine pack globally.
+  -g            User-level: install or replace the machine pack and the craft
+                skills (code-craft, database-craft, testing-craft). Other
+                user-level skills stay.
 
                 npx skills add jssblck/agents/machine -a claude-code -a codex -g -y
+                npx skills add jssblck/agents -a claude-code -a codex -g -y \
+                  --skill code-craft --skill database-craft --skill testing-craft
 
   (no flag)     Project-level: from the current directory, install only the
                 project pack. Leftover copies of skills this repo has deleted
@@ -203,8 +206,8 @@ PY
 }
 
 if ((GLOBAL)); then
-  rm -rf "${HOME:?}/.agents/skills" "${HOME:?}/.claude/skills"
   add "$SOURCE/machine" -g
+  add "$SOURCE" -g --skill code-craft --skill database-craft --skill testing-craft
 else
   add "$SOURCE"
   prune_stale_project_skills

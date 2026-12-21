@@ -7,9 +7,8 @@
 - Upstream version: 0.1.1 (makerskills `main` as of 2026-08-17)
 - Announced: https://x.com/coreyhainesco/status/2089027423774048326
 
-This directory keeps the strategy chain, output schema, and paid-key
-notes. Cursor-oriented fetch tools and the FxTwitter X preview are
-local additions.
+Version 0.2.0 replaced the upstream strategy chain, output schema, and
+paid-provider notes with a tested table of free routes.
 
 Upstream license (MIT). Include this notice with copies:
 

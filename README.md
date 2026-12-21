@@ -10,13 +10,12 @@ repository setup or the full project template. Ordinary coding uses the existing
 toolchain and does not add review gates or release infrastructure.
 
 ```sh
-./install -g   # replace user-level skills with the machine pack
+./install -g   # install the machine pack and craft skills at user level
 ./install      # sync project skills into the current repo; keep the project's own
 ```
 
-`-g` deletes the user-level skill directories, then installs only `machine/` globally.
-Install `skills/` per project with `./install`.
+`-g` installs `machine/` plus `code-craft`, `database-craft`, and `testing-craft`
+globally, replacing older copies of those skills and leaving other user-level
+skills alone. Install all of `skills/` per project with `./install`.
 
 Without `-g`, installs the project pack into the current directory (`.agents/skills/`, linked from `.claude/skills/`, recorded in `skills-lock.json`). Copies of skills this repo has deleted are removed when git does not track them. Project-owned skills and installs from other sources stay.
-
-Use Codex's built-in computer use and browser tools for browser and desktop tasks.
