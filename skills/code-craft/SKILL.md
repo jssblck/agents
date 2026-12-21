@@ -35,8 +35,9 @@ matter: [TypeScript](languages/typescript.md), [Rust](languages/rust.md),
 
 For new TypeScript code and the full project template, Jess's stack is Effect,
 Effect Schema or Zod, xstate, and gdp-ts. For new Rust servers it is tokio,
-axum, snafu, aerosol, and sqlx. In an existing repository, use its equivalents;
-adding any of these is an architecture change to ask about first.
+axum, snafu, aerosol, and sqlx. In an existing repository, use its equivalents.
+Don't add one of these as a side effect of other work; if the task is clearly
+better with it, add it and say so in your report.
 
 Use [database-craft](../database-craft/SKILL.md) for schemas, constraints,
 queries, and jobs, and [testing-craft](../testing-craft/SKILL.md) for the test
