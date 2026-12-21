@@ -60,7 +60,7 @@ semantics and verifiability. In priority order:
   generated artifact compounds with everything already landed.
 - Otherwise by blast radius, smallest first.
 
-If a PR's base is another work-set PR, merge the parent first. An existing
+If a PR's base is another work-set PR, merge the parent first, after retargeting the child (step 4). An existing
 base chain is evidence for that order. A user-stated order wins. State the
 order and a one-line reason per PR before you start.
 
@@ -81,9 +81,12 @@ strict up-to-date policy.
 Work in a temporary worktree. For each PR in order:
 
 1. Fetch. Record the default-branch tip.
-2. If this PR's base is another work-set PR, wait until that parent has
-   merged. Retarget with `gh pr edit <n> --base <default-branch>` when GitHub
-   has not already.
+2. If any open PR is based on this PR's branch, in the work set or not, point it
+   at the default branch before you merge this one:
+   `gh pr edit <child> --base <default-branch>`. Merging with `--delete-branch`
+   deletes the child's base, and GitHub then closes the child instead of
+   retargeting it. If this PR's base is another work-set PR, wait until that
+   parent has merged.
 3. Check whether this PR needs a base update under the repository's policy.
    Resolve conflicts on its branch with
    [resolve-pr-conflicts](../resolve-pr-conflicts/SKILL.md).
