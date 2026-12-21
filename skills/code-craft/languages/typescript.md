@@ -14,8 +14,9 @@ For new TypeScript code and the full project template, Jess's stack climbs the
 - gdp-ts for sensitive preconditions.
 - Postgres, following [database-craft](../../database-craft/SKILL.md).
 
-In an existing repository, use its equivalents. Adding Effect, xstate, or gdp-ts
-to a codebase that lacks it is an architecture change to ask about first.
+In an existing repository, use its equivalents. Don't add Effect, xstate,
+or gdp-ts to a codebase that lacks it as a side effect of other work; if the
+task is clearly better with it, add it and say so in your report.
 
 Effect 4 renamed much of Effect 3. The names below are Effect 4; write against
 the installed version, not remembered v3 APIs.

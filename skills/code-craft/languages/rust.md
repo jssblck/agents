@@ -75,8 +75,8 @@ functions that claim fallibility they do not have). Configure lints in
 
 For new Rust servers and the full project template, Jess's stack is tokio,
 axum, snafu, aerosol, and sqlx, with nextest, Clippy, and Nudge. In an existing
-repository, use its equivalents; adopting these is an architecture change to
-ask about first.
+repository, use its equivalents; don't adopt these as a side effect of other
+work. If the task is clearly better with one, add it and say so in your report.
 
 Rust has no effect tracking, so the stack splits Effect's `Effect<A, E, R>`
 across plain Rust and lints. `E` is a `Result` with a small typed error enum,
