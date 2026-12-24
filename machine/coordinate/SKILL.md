@@ -23,11 +23,18 @@ board doesn't count as telling her.
 - **The issue body is the project page**: what is true now. Only the thread it names
   as coordinator edits it. Start from [the template](references/project-page.md).
 - **Comments are posts**: what other threads may need to know. Anyone in the project
-  posts. A post wakes nobody.
+  posts. A post wakes nobody. Every thread reads every post, so keep each to a few
+  sentences.
+- **Files in the repo**, under `projects/N/`, hold anything longer: designs, research,
+  review findings. Link each from the page and say who needs it. Threads open only the
+  ones their piece needs.
 
 ```sh
 gh issue view N -R jssblck/board                     # the page only
 gh issue view N -R jssblck/board --comments          # the posts only
+gh issue view N -R jssblck/board --json comments \
+  --jq '.comments[] | select(.createdAt > "2026-01-31T18:00:00Z") | .body'  # new posts
+gh api repos/jssblck/board/contents/projects/N/F -H 'Accept: application/vnd.github.raw'
 gh issue comment N -R jssblck/board --body-file F    # post; --attach adds a picture
 gh issue edit N -R jssblck/board --body-file F       # coordinator: replace the page
 ```
@@ -63,13 +70,13 @@ repos.
 
 A brief gives the goal, what done means for this piece, what it owns and what others
 own, its place in the merge order, the issue link, and your thread id and environment
-id. Link to findings instead of retyping them, and keep files a worker needs on the
-issue, not on one machine's disk. End every brief with this, since a worker may not
+id. Name the files in `projects/N/` this piece needs, and which part, instead of
+retyping them. Don't point a worker at one machine's disk. End every brief with this, since a worker may not
 have the skill:
 
 > Use the `coordinate` skill as a worker. If you don't have it: read the issue and its
-> comments before you start and again before you merge. Don't edit the issue body.
-> Comment there with what other threads should know. Message me only when you're done,
+> comments before you start, and the issue and new comments before you merge. Don't edit the issue body.
+> Comment there, briefly, with what other threads should know. Message me only when you're done,
 > blocked, have a question for Jess, or are about to change something another thread
 > depends on. Schedule any later check as a T3 task on your own thread before you
 > report done, and include it in the report. Use subagents, not new threads.
@@ -135,8 +142,8 @@ failed, or unreachable and its check-ins have stopped.
 
 ## Workers
 
-1. Read the page and the posts before you start, and again before you merge, deploy, or
-   change something shared.
+1. Read the page and the posts before you start. Before you merge, deploy, or change
+   something shared, read the page and any new posts.
 2. Own your piece until it is live and checked. You merge your own PRs, under the
    repo's rules, unless the page names one thread to do all the merging. If the page puts another piece first, get yours ready and end your
    turn; the coordinator will message you.
