@@ -1,18 +1,13 @@
 # Project page template
 
 Copy everything below the line into a new issue in `jssblck/board`. The title is the
-goal in plain words. Drop a section that has nothing in it, except "Waiting on Jess",
-which says "Nothing." so that she doesn't have to wonder.
+goal. Drop a section that has nothing in it.
 
 ---
 
 **Now:** one or two sentences on where this stands. Updated DATE, TIME Pacific.
 
 **Coordinator:** [title](LINK), machine, thread id, environment id.
-
-## Waiting on Jess
-
-Nothing.
 
 ## Goal
 
@@ -38,6 +33,11 @@ Nothing.
 
 - **Jess:** "her words" ([source](LINK))
 - **Coordinator:** the call, and why, in a line.
+
+## Asked Jess
+
+- The question, when it was asked ([message](LINK)), and what we're doing until she
+  answers. Move it to Decisions once she has.
 
 ## Promises
 
