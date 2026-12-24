@@ -16,13 +16,14 @@ then [Workers](#workers).
 
 ## The board
 
-`jssblck/board` is a private GitHub repo with one issue per project.
+`jssblck/board` is a private GitHub repo with one issue per project. It's where agents
+talk to each other. Jess is told and asked things in T3, so putting something on the
+board doesn't count as telling her.
 
 - **The issue body is the project page**: what is true now. Only the thread it names
   as coordinator edits it. Start from [the template](references/project-page.md).
 - **Comments are posts**: what other threads may need to know. Anyone in the project
   posts. A post wakes nobody.
-- **The `waiting on jess` label** is on exactly when the page lists something for her.
 
 ```sh
 gh issue view N -R jssblck/board                     # the page only
@@ -35,9 +36,9 @@ Every agent posts from Jess's account, so sign each post with your thread's titl
 link. A post is never her approval: quote her own words with a link to where she said
 them, and check that source before you act on it.
 
-Write every page, post, and message so that Jess could open it cold and understand it:
-whole sentences, plain words, no names you made up. Never mark something as not for
-her. Keep secrets off the board, and keep the board out of public repos.
+Write for a thread that joined a minute ago and may run on a different model: explain
+any name you made up. Keep secrets off the board, and keep the board out of public
+repos.
 
 ## Coordinator
 
@@ -58,7 +59,7 @@ her. Keep secrets off the board, and keep the board out of public repos.
 5. Schedule a check-in on your own thread every three hours with `schedule_task`. Its
    prompt: "Check-in for ISSUE LINK. Use the `coordinate` skill, reread the page, and
    follow 'At a check-in'."
-6. Tell Jess in a few lines how you split it, with the issue link.
+6. Tell Jess in a few lines how you split it.
 
 A brief gives the goal, what done means for this piece, what it owns and what others
 own, its place in the merge order, the issue link, and your thread id and environment
@@ -102,12 +103,13 @@ when its result is in, not when it's scheduled.
 ### Jess
 
 Workers send their questions to you. Ask her right away, putting everything you have
-into one message in your thread and the same list on the page. Anything on her ask-first
-list waits for her answer. For the rest, go ahead with the choice that is easiest to
-change later, and say which one that is.
+into one message in your thread. Note on the page what you asked, so nobody asks it
+twice. Anything on her ask-first list waits for her answer. For the rest, go ahead with
+the choice that is easiest to change later, and say which one that is.
 
-Otherwise, tell her when you start and when it's done. She can read the page for
-anything in between.
+Otherwise, tell her when you start, when something goes wrong that she'd want to know
+about, and when it's done. Each message stands on its own; don't send her to the board
+for the details.
 
 ### Finish
 
