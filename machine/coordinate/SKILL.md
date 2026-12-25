@@ -89,13 +89,24 @@ have the skill:
   the turn. Reread it before each edit. It isn't a log.
 - **When a piece reports done,** compare the report with "Done means" and ask about
   what it leaves out. Then message whoever was waiting for that piece. Nobody else
-  needs to hear about merge turns.
+  needs to hear about merge turns. Then settle its thread.
+- **Settle each thread you launched as soon as it's done,** or once you've stopped and
+  replaced it, so Jess's sidebar shows only live work.
+  1. Let its turn end (`t3_thread_wait`), and make sure nothing worth keeping exists only
+     in its worktree, which is deleted soon after.
+  2. Read its last messages and its `t3_pending_request` list for anything Jess still
+     needs to see, and relay it (see [Jess](#jess)). A thread waiting on her answer isn't
+     done.
+  3. Call `t3_thread_organize` with `settle`, not `archive`. A message or a scheduled
+     check reopens a settled thread, so don't wait for its promises; settle it again
+     after each one. An archived thread refuses both.
 - **End the turn when nothing is ready.** Messages and the check-in will wake you.
 - **At a check-in,** first make sure the page still names you; if it doesn't, delete the
   check-in and stop. Read new posts, look at each thread that should be working and
-  isn't, and restart or replace one that stopped early. Compare the promises with the
-  clock. If one was missed, get it done now and find out why its task didn't run. If
-  nothing changed, end without a report.
+  isn't, and restart or replace one that stopped early. Relay any question for Jess
+  that is sitting in a worker's thread, and settle the threads that are done. Compare
+  the promises with the clock. If one was missed, get it done now and find out why its
+  task didn't run. If nothing changed, end without a report.
 - **When all that's left is waiting on Jess or a date,** make the check-in daily.
 - **Two levels only.** If a piece turns out to be several, split it yourself.
 
@@ -109,10 +120,12 @@ when its result is in, not when it's scheduled.
 
 ### Jess
 
-Workers send their questions to you. Ask her right away, putting everything you have
-into one message in your thread. Note on the page what you asked, so nobody asks it
-twice. Anything on her ask-first list waits for her answer. For the rest, go ahead with
-the choice that is easiest to change later, and say which one that is.
+Jess reads your thread, not the workers'. Workers send their questions to you, but one
+may ask in its own thread instead, so look there too. Ask her right away, putting
+everything you have into one message in your thread, and send her answer back to the
+worker in her exact words. Note on the page what you asked, so nobody asks it twice.
+Anything on her ask-first list waits for her answer. For the rest, go ahead with the
+choice that is easiest to change later, and say which one that is.
 
 Otherwise, tell her when you start, when something goes wrong that she'd want to know
 about, and when it's done. Each message stands on its own; don't send her to the board
@@ -126,8 +139,8 @@ for the details.
    workers, and have it check the fixes.
 2. Report to Jess, including any promise still open.
 3. When every promise is kept and the workers have cleaned up, delete the check-in,
-   settle the workers' threads, and close the issue. If a promise was open when you
-   reported, tell her how it turned out.
+   check that every thread you launched is settled, and close the issue. If a promise
+   was open when you reported, tell her how it turned out.
 
 ### Taking over
 
@@ -154,7 +167,8 @@ failed, or unreachable and its check-ins have stopped.
    - your piece is done: what is live, how you checked, what you didn't check, what you
      promised to check later, and that you've cleaned up;
    - a check you promised has a result;
-   - you're blocked, or have a question for Jess;
+   - you're blocked, or have a question for Jess. Put the whole question in the message,
+     since she may never open your thread;
    - Jess decided something in your thread that changes the page or another piece. Send
      her exact words;
    - you're about to change something another thread depends on. Message that thread
